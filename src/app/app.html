@@ -1,0 +1,86 @@
+<div class="container">
+  <h1 class="my-3 text-primary">Cadastro de Alunos</h1>
+
+  <div class="card shadow">
+    <form class="m-3">
+      <div class="mb-3">
+        <label for="nome">Nome do aluno:</label>
+        <input type="text" id="nome" name="nome" class="form-control" [(ngModel)]="nome">
+      </div>
+
+      <div class="mb-3">
+        <label for="idade">Idade:</label>
+        <input type="number" id="idade" name="idade" class="form-control" [(ngModel)]="idade">
+      </div>
+
+      <div class="mb-3">
+        <label for="curso">Curso:</label>
+        <input type="text" id="curso" name="curso" class="form-control" [(ngModel)]="curso">
+      </div>
+
+      <div class="mb-3">
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" class="form-control" [(ngModel)]="email">
+      </div>
+
+      <div class="mb-3">
+        <label for="cidade">Cidade:</label>
+        <input type="text" id="cidade" name="cidade" class="form-control" [(ngModel)]="cidade">
+      </div>
+
+      <button type="button" class="btn btn-success" (click)="cadastrarAluno()" [disabled]="!nome.trim()">
+        Cadastrar
+      </button>
+      <button type="button" class="btn btn-primary ms-2" (click)="restaurarDados()">
+        Restaurar Dados
+      </button>
+    </form>
+  </div>
+
+  <div class="card mt-3 mb-4">
+    <div class="card-body">
+      <h4>Dados do Aluno</h4>
+      <p>Nome: {{ nome }}</p>
+      <p>Idade: {{ idade }}</p>
+      <p>Curso: {{ curso }}</p>
+      <p>E-mail: {{ email }}</p>
+      <p>Cidade: {{ cidade }}</p>
+    </div>
+  </div>
+
+  <h4>Alunos Cadastrados</h4>
+  <div class="card shadow mb-5">
+    <table class="table table-striped mb-0">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nome</th>
+          <th>Idade</th>
+          <th>Curso</th>
+          <th>E-mail</th>
+          <th>Cidade</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (aluno of alunos; track $index) {
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ aluno.nome }}</td>
+            <td>{{ aluno.idade }}</td>
+            <td>{{ aluno.curso }}</td>
+            <td>{{ aluno.email }}</td>
+            <td>{{ aluno.cidade }}</td>
+            <td>
+              <button type="button" class="btn btn-sm btn-danger" (click)="excluirAluno($index)">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7">Nenhum aluno cadastrado.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
